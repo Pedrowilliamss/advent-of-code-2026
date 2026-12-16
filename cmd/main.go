@@ -6,6 +6,7 @@ import (
 	"os"
 
 	day1 "advent_of_code/internal/day_1"
+	day2 "advent_of_code/internal/day_2"
 )
 
 func fileToInput[inputType any](index int) (*inputType, error) {
@@ -29,5 +30,13 @@ func main() {
 	}
 
 	result := day1.Execute(*input1)
-	fmt.Println("Resultados encontrado para o dia 1 do advent of code: %v", result)
+	fmt.Printf("Resultados encontrado para o dia 1 do advent of code: %v\n", result)
+
+	input2, err := fileToInput[[]string](2)
+	if err != nil {
+		panic(fmt.Errorf("Erro ao tentar ler o arquivo do input 1"))
+	}
+
+	result2 := day2.Execute((*input2)[0])
+	fmt.Printf("Resultados encontrado para o dia 2 do advent of code: %v\n", result2)
 }
